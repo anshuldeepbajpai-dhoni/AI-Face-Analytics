@@ -40,10 +40,12 @@ age = "-"
 gender = "-"
 conf = 0.0
 ai_message = "No face detected."
+people = []
 
 while True:
 
     ret, frame = cap.read()
+    people.clear()
 
     if not ret:
         print("Failed to grab frame.")
@@ -61,6 +63,24 @@ while True:
 
         face = frame[y:y2, x:x2]
 
+        DrawUI.draw_face(
+            frame,
+            x,
+            y,
+            x2,
+            y2
+        )
+
+        DrawUI.draw_labels(
+            frame,
+            x,
+            y,
+            gender,
+            age,
+            emotion,
+            conf
+        )
+
         if face.size == 0:
             continue
 
@@ -72,6 +92,14 @@ while True:
             # -------- Emotion --------
             emotion, conf = emotion_detector.predict(face)
             current_emotion = emotion
+            people.append(
+                {
+                    "age":age,
+                    "gender":gender,
+                    "emotion":emotion,
+                    "conf":conf
+                }
+            )
 
             # -------- Voice Assistant --------
             voice.speak(current_emotion)
@@ -140,15 +168,26 @@ while True:
         conf
     )
 
-    DrawUI.draw_dashboard(
-        frame,
-        emotion,
-        age,
-        gender,
-        conf,
-        ai_message,
-        recorder.recording
-    )   
+    if people: 
+        main=max(people,key=lambda x:x['conf'])
+        DrawUI.draw_dashboard(
+            frame,
+            main["emotion"],
+            main["age"],
+            main["gender"],
+            main["conf"],
+            chatbot.get_response(main["emotion"]),recorder.recording,len(people)
+        )
+
+    else:
+        DrawUI.draw_dashboard(
+            frame,
+            "No face detected.",
+            "-",
+            "-",
+            0.0,
+            "No face detected.",recorder.recording,0
+        )
 
     cv2.imshow("AI Face Analytics", frame)
 

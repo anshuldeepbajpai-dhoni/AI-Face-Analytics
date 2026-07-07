@@ -47,12 +47,14 @@ class DrawUI:
             gender,
             conf,
             ai_message,
-            recording):
+            recording,
+            total_faces
+            ):
 
         h, w = frame.shape[:2]
 
         # ---------------- Bottom Bar ----------------
-        bar_height = 120
+        bar_height = 170
 
         cv2.rectangle(
             frame,
@@ -70,149 +72,49 @@ class DrawUI:
             2
         )
 
-        # ---------------- Row 1 ----------------
-        y = h - 80
+        #------------------ Row 1 ------------------
+        col1 = 20
+        col2 = w // 2
 
-        section = w // 4
+        y = h - 115
 
-        cv2.putText(
-            frame,
-            f"MOOD : {emotion}",
-            (20, y),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.75,
-            (0,255,0),
-            2,
-            cv2.LINE_AA
-        )
+        cv2.putText(frame,f"Mood : {emotion}",(col1,y),
+                    cv2.FONT_HERSHEY_SIMPLEX,0.7,(0,255,0),2)
 
-        cv2.putText(
-            frame,
-            f"AGE : {age}",
-            (section + 20, y),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.75,
-            (255,255,255),
-            2,
-            cv2.LINE_AA
-        )
+        cv2.putText(frame,f"Age : {age}",(col2,y),
+                    cv2.FONT_HERSHEY_SIMPLEX,0.7,(255,255,255),2)
+        
+        #------------------ Row 2 ------------------
+        y += 35
 
-        cv2.putText(
-            frame,
-            f"GENDER : {gender}",
-            (2 * section + 20, y),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.75,
-            (255,255,255),
-            2,
-            cv2.LINE_AA
-        )
+        cv2.putText(frame,f"Gender : {gender}",(col1,y),
+                    cv2.FONT_HERSHEY_SIMPLEX,0.7,(255,255,255),2)
+
+        cv2.putText(frame,f"Conf : {conf*100:.1f}%",(col2,y),
+                    cv2.FONT_HERSHEY_SIMPLEX,0.7,(0,255,255),2)
+    
+        #------------------ Row 3 ------------------
+        y += 35
+
+        cv2.putText(frame,f"Faces : {total_faces}",(col1,y),
+                    cv2.FONT_HERSHEY_SIMPLEX,0.7,(255,200,0),2)
+
+        cv2.putText(frame,f"AI : {ai_message}",(col2,y),
+                    cv2.FONT_HERSHEY_SIMPLEX,0.6,(255,255,255),2)
+        
+        #------------------ Row 4 ------------------
+        y += 40
+
+        keys = "M Music | S Shot | R Record | G Graph | V Voice | C Speak | Q Exit"
 
         cv2.putText(
             frame,
-            f"CONF : {conf*100:.1f}%",
-            (3 * section + 20, y),
+            keys,
+            (20,y),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.75,
-            (0,255,255),
-            2,
-            cv2.LINE_AA
-        )
-
-        # ---------------- Row 2 ----------------
-        cv2.putText(
-            frame,
-            f"AI : {ai_message}",
-            (20, h-45),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.60,
-            (255,255,255),
+            0.55,
+            (255,255,0),
             2
-        )
-        # ---------------- Row 3 ----------------
-
-        y1 = h - 18
-        y2 = h - 45
-
-        section = w // 4
-
-        # -------- First Row --------
-        cv2.putText(
-            frame,
-            "[M] Music",
-            (20, y2),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
-            (0,255,255),
-            2,
-            cv2.LINE_AA
-        )
-
-        cv2.putText(
-            frame,
-            "[S] Screenshot",
-            (section, y2),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
-            (0,255,255),
-            2,
-            cv2.LINE_AA
-        )
-
-        cv2.putText(
-            frame,
-            "[R] Record",
-            (2*section, y2),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
-            (0,255,255),
-            2,
-            cv2.LINE_AA
-        )
-
-        cv2.putText(
-            frame,
-            "[G] Graph",
-            (3*section, y2),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
-            (0,255,255),
-            2,
-            cv2.LINE_AA
-        )
-
-        # -------- Second Row --------
-        cv2.putText(
-            frame,
-            "[V] Voice",
-            (20, y1),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
-            (255,255,255),
-            2,
-            cv2.LINE_AA
-        )
-
-        cv2.putText(
-            frame,
-            "[C] Speak",
-            (section, y1),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
-            (255,255,255),
-            2,
-            cv2.LINE_AA
-        )
-
-        cv2.putText(
-            frame,
-            "[Q] Exit",
-            (2*section, y1),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
-            (255,255,255),
-            2,
-            cv2.LINE_AA
         )
 
         # ---------------- Recording ----------------
