@@ -1,50 +1,50 @@
-# 🎭 AI Face Analytics & Mood-Based Music Recommendation System
+# 🤖 AI Face Analytics System
 
-An intelligent Computer Vision application built using **Python, OpenCV, MediaPipe, ONNX Runtime, and Deep Learning** that detects faces in real-time and predicts **Age, Gender, and Emotion**. Based on the detected emotion, the system recommends music playlists and provides an interactive user experience.
-
----
-
-## 🚀 Features
-
-- 👤 Real-time Face Detection
-- 😀 Emotion Recognition
-- 👨 Age Prediction
-- 🚻 Gender Prediction
-- 📊 Emotion Confidence Score
-- 🎵 Mood-Based Music Recommendation
-- 📸 Screenshot Capture
-- 🖥️ Live Webcam Processing
-- ⌨️ Keyboard Shortcuts
-- 🧠 ONNX Deep Learning Model
-- ⚡ Fast Inference using OpenCV + ONNX Runtime
-- 👥 Multiple Face Support
+An advanced real-time AI-powered Face Analytics application built using OpenCV, ONNX Runtime, and Python. The system detects faces from a webcam and predicts **Age**, **Gender**, and **Emotion** while providing mood-based recommendations, analytics, screenshots, and recording capabilities.
 
 ---
 
-## 🛠️ Technologies Used
+## ✨ Features
 
-- Python 3.11
+### 👤 Face Analytics
+- Real-time Face Detection
+- Age Prediction
+- Gender Prediction
+- Emotion Detection
+- Emotion Confidence Score
+- Multiple Face Detection
+
+### 🎵 Smart Features
+- Mood-Based Music Recommendation
+- AI Mood Assistant
+- Voice Assistant
+- Emotion Analytics
+- Emotion History Logging
+
+### 📊 Analytics
+- Emotion History (CSV)
+- Emotion Distribution Graph
+- Mood Tracking
+
+### 📸 Utilities
+- Screenshot Capture
+- Video Recording
+- Recording Indicator
+- Modern Bottom Dashboard UI
+
+---
+
+## 🛠 Tech Stack
+
+- Python 3.11.9
 - OpenCV
-- MediaPipe
 - ONNX Runtime
+- MediaPipe
 - NumPy
-- Caffe Models
-- Deep Learning
-- Computer Vision
+- Pandas
+- Matplotlib
 
 ---
-
-## Download Pre-trained Models
-
-Due to GitHub file size limitations, the AI models are not included in this repository.
-
-Place the following files inside the `models/` folder:
-
-- age_net.caffemodel
-- gender_net.caffemodel
-- emotion.onnx
-- age_deploy.prototxt
-- gender_deploy.prototxt
 
 ## 📂 Project Structure
 
@@ -53,6 +53,7 @@ AI_Face_Analytics/
 │
 ├── app.py
 ├── requirements.txt
+├── README.md
 │
 ├── models/
 │   ├── emotion.onnx
@@ -65,37 +66,41 @@ AI_Face_Analytics/
 │   ├── face_detector.py
 │   ├── age_gender.py
 │   ├── emotion_detector.py
+│   ├── analytics.py
 │   ├── music.py
-│   └── draw.py
+│   ├── recorder.py
+│   ├── graph.py
+│   ├── voice.py
+│   ├── chatbot.py
+│   ├── draw_ui.py
+│   └── keyboard.py
+│
+├── history/
+│   ├── mood_history.csv
+│   └── videos/
 │
 ├── screenshots/
 │
-└── README.md
+└── assets/
 ```
 
 ---
 
-## ⚙️ Installation
+## 🚀 Installation
 
-Clone the repository
-
-```bash
-git clone https://github.com/yourusername/AI_Face_Analytics.git
-```
-
-Move to the project folder
+Clone the repository:
 
 ```bash
-cd AI_Face_Analytics
+git clone https://github.com/anshuldeepbajpai-dhoni/AI-Face-Analytics.git
 ```
 
-Create a virtual environment
+Create a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
-Activate Virtual Environment
+Activate it:
 
 ### Windows
 
@@ -103,13 +108,13 @@ Activate Virtual Environment
 venv\Scripts\activate
 ```
 
-Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the application
+Run the project:
 
 ```bash
 python app.py
@@ -117,85 +122,57 @@ python app.py
 
 ---
 
-## 🎮 Keyboard Controls
+## ⌨ Keyboard Shortcuts
 
-| Key | Function |
-|------|----------|
-| M | Open Mood-Based Music Recommendation |
+| Key | Action |
+|-----|--------|
+| M | Music Recommendation |
 | S | Save Screenshot |
-| Q | Quit Application |
-| ESC | Exit Application |
+| R | Start/Stop Recording |
+| G | Show Emotion Analytics |
+| V | Voice Assistant |
+| C | Speak AI Suggestion |
+| Q | Exit Application |
 
 ---
 
-## 🎵 Mood-Based Music Recommendation
+## 📸 Output
 
-The application recommends music playlists according to the detected facial emotion.
-
-| Emotion | Suggested Playlist |
-|----------|-------------------|
-| 😀 Happy | Happy Hits |
-| 😐 Neutral | Lo-Fi Beats |
-| 😢 Sad | Relaxing Acoustic |
-| 😠 Angry | Rock / Metal |
-| 😨 Fear | Calm Instrumental |
-| 😲 Surprise | Trending Songs |
-| 🤢 Disgust | Chill Playlist |
-| 😒 Contempt | Lo-Fi Playlist |
-
----
-
-## 📸 Screenshots
-
-All captured screenshots are automatically saved inside the **screenshots/** folder with timestamp-based filenames.
-
-Example
-
-```
-capture_20260707_214530.jpg
-```
+- Face Detection
+- Age Prediction
+- Gender Prediction
+- Emotion Prediction
+- AI Suggestions
+- Emotion Confidence
+- Screenshot Capture
+- Video Recording
+- Analytics Dashboard
 
 ---
 
 ## 📈 Future Improvements
 
-- Spotify API Integration
-- YouTube Playlist Integration
-- Emotion Analytics Dashboard
-- Emotion History Graph
-- CSV Export
-- Video Recording
-- AI Voice Assistant
-- AI Chatbot
+- Face Recognition
+- Attendance System
+- Emotion Timeline
 - Streamlit Dashboard
+- Database Integration
 - Cloud Deployment
+- AI Chat Assistant
+- Dark/Light Theme
 
 ---
 
-## 💡 Applications
-
-- Smart Music Recommendation
-- Mental Wellness Monitoring
-- Human Emotion Analysis
-- AI-based Entertainment Systems
-- Smart Kiosks
-- Educational AI Projects
-- Research in Affective Computing
-
----
-
-## 👨‍💻 Author
+## 👨‍💻 Developer
 
 **Anshul Deep Bajpai**
 
-B.Tech CSE (AI & ML)
+AI & ML Enthusiast
 
 GitHub: https://github.com/anshuldeepbajpai-dhoni
 
 ---
 
-## ⭐ If you found this project useful
+## ⭐ If you like this project
 
-Please consider giving this repository a ⭐ on GitHub.
-
-It helps support future development and encourages more open-source AI projects.
+Give this repository a ⭐ on GitHub.

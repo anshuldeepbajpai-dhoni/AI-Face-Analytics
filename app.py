@@ -4,6 +4,12 @@ from utils.age_gender import AgeGenderDetector
 from utils.emotion_detector import EmotionDetector
 from utils.music import play_music
 from datetime import datetime
+from utils.analytics import Analytics
+from utils.graph import EmotionGraph
+from utils.recorder import VideoRecorder
+from utils.voice import VoiceAssistant
+from utils.chatbot import MoodChatbot
+from utils.draw_ui import DrawUI
 import os
 
 SCREENSHOT_DIR = "screenshots"
@@ -20,6 +26,20 @@ if not cap.isOpened():
 face_detector = FaceDetector()
 age_gender = AgeGenderDetector()
 emotion_detector = EmotionDetector()
+analytics = Analytics()
+graph = EmotionGraph()
+recorder = VideoRecorder()
+voice = VoiceAssistant()
+chatbot = MoodChatbot()
+cv2.namedWindow("AI Face Analytics", cv2.WINDOW_NORMAL)
+cv2.resizeWindow("AI Face Analytics", 1280, 720)
+
+current_emotion = "Unknown"
+emotion = "Unknown"
+age = "-"
+gender = "-"
+conf = 0.0
+ai_message = "No face detected."
 
 while True:
 
@@ -53,70 +73,82 @@ while True:
             emotion, conf = emotion_detector.predict(face)
             current_emotion = emotion
 
-            # -------- Draw Rectangle --------
-            cv2.rectangle(
-                frame,
-                (x, y),
-                (x2, y2),
-                (0, 255, 0),
-                2
-            )
+            # -------- Voice Assistant --------
+            voice.speak(current_emotion)
 
-            # -------- Age & Gender --------
-            cv2.putText(
-                frame,
-                f"{gender} {age}",
-                (x, y - 35),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.7,
-                (0, 255, 255),
-                2
-            )
+            # -------- Chatbot --------
+            ai_message = chatbot.get_response(current_emotion)
 
-            # -------- Emotion --------
-            cv2.putText(
-                frame,
-                f"{emotion} ({conf:.2f})",
-                (x, y - 10),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.7,
-                (0, 255, 0),
-                2
+            # -------- Save Analytics --------
+            analytics.save(
+                age,
+                gender,
+                emotion,
+                conf
             )
-            cv2.putText(
-                frame,
-                f"Press M : Music",
-                (20,35),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.7,
-                (255,255,255),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                f"Press S : Screenshot",
-                (20,65),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.7,
-                (255,255,255),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                f"Press Q : Exit",
-                (20,95),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.7,
-                (255,255,255),
-                2
-            )
-        
 
         except Exception as e:
             print("Prediction Error:", e)
+
     
+
+    # ==========================
+    # End of Face Detection Loop
+    # ==========================
+
+    # -----------------------------
+    # Video Recorder
+    # -----------------------------
+    recorder.write(frame)
+
+    if recorder.recording:
+
+        cv2.circle(
+            frame,
+            (frame.shape[1]-30,30),
+            10,
+            (0,0,255),
+            -1
+        )
+
+        cv2.putText(
+            frame,
+            "REC",
+            (frame.shape[1]-90,35),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.8,
+            (0,0,255),
+            2
+        )
+
+    DrawUI.draw_face(
+        frame,
+        x,
+        y,
+        x2,
+        y2
+    )
+    
+
+    DrawUI.draw_labels(
+        frame,
+        x,
+        y,
+        gender,
+        age,
+        emotion,
+        conf
+    )
+
+    DrawUI.draw_dashboard(
+        frame,
+        emotion,
+        age,
+        gender,
+        conf,
+        ai_message,
+        recorder.recording
+    )   
 
     cv2.imshow("AI Face Analytics", frame)
 
@@ -134,12 +166,46 @@ while True:
         cv2.imwrite(filepath, frame)
 
         print(f"Screenshot saved: {filepath}")
+    
+    elif key == ord('c'):
+
+        voice.engine.say(ai_message)
+        voice.engine.runAndWait()
+    
+    elif key == ord('v'):
+
+        voice.speak(current_emotion)
+
+    elif key == ord('r'):
+
+        if recorder.recording:
+
+            recorder.stop()
+
+        else:
+
+            recorder.start(frame)
+
+    elif key == ord('h'):
+
+        print("""
+    ================ HELP ================
+
+    M : Music Recommendation
+    S : Save Screenshot
+    R : Record Video
+    G : Analytics Graph
+    V : Voice Assistant
+    C : AI Chatbot
+    Q : Quit
+
+    ======================================
+    """)
+    elif key == ord('g'):
+
+        graph.show()
 
     elif key == ord('q') or key == 27:
-        break
-
-    # Press Q or ESC to Exit
-    if key == ord('q') or key == 27:
         break
 
 cap.release()
