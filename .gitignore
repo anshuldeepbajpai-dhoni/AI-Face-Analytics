@@ -27,3 +27,5 @@ Thumbs.db
 # Ignore AI Models
 models/*.caffemodel
 models/*.onnx
+history/*.mood_hostory.csv
+screenshots/
